@@ -1,0 +1,11 @@
+# Configuracoes e assets gerados localmente pelo runtime
+PH_UNIVERSAL/
+
+# Arquivos temporarios e locais
+work/
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+.env
+.env.*
