@@ -952,6 +952,7 @@ print('[PH11] inicio')
             state[field] = not state[field]
             if apply then apply() end
             update()
+            showToast(text .. (state[field] and ' ativado' or ' desativado'))
         end
         link(control.Activated,uiAction(toggleActions[field]))
         table.insert(state.uiRefresh, update)
@@ -1138,7 +1139,6 @@ print('[PH11] inicio')
     numeric('Velocidade do Fly', 'flySpeed', 10, 300)
     toggle('Noclip', 'noclip', function()
         if not state.noclip then restoreCollision() end
-        showToast(state.noclip and 'Noclip ativado' or 'Noclip desativado')
     end)
     toggle('Speed', 'speed', applyHumanoid)
     numeric('WalkSpeed', 'walkSpeed', 16, 300, applyHumanoid)
@@ -1231,7 +1231,6 @@ print('[PH11] inicio')
             state.aimLockedPlayer = nil
             state.aimLockedPart = nil
         end
-        showToast(state.aim and 'Mira ativada' or 'Mira desativada')
     end)
     table.insert(state.uiRefresh,function()
         validateAimSettings()
